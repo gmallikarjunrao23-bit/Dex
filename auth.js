@@ -9,7 +9,7 @@ const locked = (key) => (tries.get(key)?.until || 0) > Date.now();
 const failed = (key) => {
   if (tries.size > 5000) tries.clear();
   const t = tries.get(key) || { n: 0, until: 0 };
-  if (++t.n >= 5) { t.n = 0; t.until = Date.now() + 3e5; }
+  if (++t.n >= 5) { t.n = 0; t.until = Date.now() + 6e4; }
   tries.set(key, t);
 };
 exports.hash = hash;
@@ -19,7 +19,7 @@ exports.owner = (ip, pass) => {
   failed('o' + ip); return false;
 };
 exports.login = (ip, shop, pass) => {
-  if (locked(ip)) return { code: 429, error: 'Too many tries. Wait 5 minutes.' };
+  if (locked(ip)) return { code: 429, error: 'Too many tries. Wait 1 minute.' };
   const ok = same(hash(pass, shop?.salt || 'none').hash, shop?.pass_hash || '');
   if (!shop || !ok) { failed(ip); return { code: 401, error: 'Wrong user or password' }; }
   if (!shop.active) return { code: 403, error: 'This shop is blocked' };
