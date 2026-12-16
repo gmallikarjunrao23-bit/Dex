@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner Panel</title><script src="/qrgen.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#fff;background:linear-gradient(130deg,#070b24,#1b2a86,#3a1670,#070b24);background-size:300% 300%;animation:bg 12s ease infinite;overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;z-index:-1;background:radial-gradient(circle at 30% 30%,#8ea2ff,#2a2f8f 70%,transparent);opacity:.5;animation:float 8s ease-in-out infinite}
+main{max-width:430px;margin:auto;padding:24px 16px;perspective:900px}
+h1{text-align:center;font-size:34px;text-shadow:0 1px #aab,0 2px #889,0 3px #667,0 4px #445,0 12px 16px #000a;animation:spin 5s ease-in-out infinite}
+.card{background:#ffffff14;border:1px solid #ffffff30;border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(10px);box-shadow:0 10px 0 #0006,0 24px 40px #0008;animation:in .7s ease both;transform-style:preserve-3d}
+input{width:100%;padding:14px;margin:6px 0;border:0;border-radius:13px;font-size:16px}
+button{border:0;border-radius:13px;padding:13px;font-weight:800;font-size:15px;color:#042;background:#2ee08f;box-shadow:0 6px 0 #0d8a55;cursor:pointer;transition:.1s}button:active{transform:translateY(5px);box-shadow:0 1px 0 #0d8a55}button:disabled{opacity:.5}
+.wide{width:100%;margin-top:10px}.blue{background:#8ea2ff;box-shadow:0 6px 0 #4656c4}.red{background:#ff7b7b;box-shadow:0 6px 0 #b33c3c}
+.stats{display:flex;gap:10px}.stats div{flex:1;text-align:center;padding:12px}.stats b{display:block;font-size:28px}
+.shop{display:flex;align-items:center;justify-content:space-between;gap:8px}.shop small{display:block;opacity:.75}
+#m{text-align:center;min-height:22px;font-weight:700}.hide{display:none}
+@keyframes bg{50%{background-position:100% 100%}}@keyframes float{50%{transform:translate(20px,-40px) scale(1.15)}}
+@keyframes spin{0%,100%{transform:perspective(500px) rotateY(-18deg)}50%{transform:perspective(500px) rotateY(18deg)}}
+@keyframes in{from{opacity:0;transform:rotateX(-60deg) translateY(40px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#wc{border:0;background:transparent;padding:0;width:min(360px,94vw);max-height:96vh;overflow-y:auto;overflow-x:hidden;padding:10px 8px 14px;perspective:1000px}#wc::backdrop{background:#000b}
+.pass{position:relative;padding:22px;border-radius:26px;color:#fff;overflow:hidden;background:linear-gradient(145deg,#2f4bff,#5b2bd6 55%,#1b2a86);box-shadow:0 14px 0 #0d1650,0 34px 60px #000c;transform-style:preserve-3d;animation:pop .9s cubic-bezier(.2,1.3,.4,1),hover 6s ease-in-out .9s infinite}
+.pass::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#fff5 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.5s ease-in-out 1s infinite;pointer-events:none}
+.pass h2{margin:0 0 2px;font-size:26px;transform:translateZ(40px);text-shadow:0 1px #aab,0 2px #889,0 3px #667,0 8px 10px #0008}.pass small{opacity:.8;display:block;transform:translateZ(20px)}
+.row{margin-top:12px;padding:10px 12px;border-radius:14px;background:#0003;transform:translateZ(25px)}.row span{display:block;font-size:11px;letter-spacing:1px;opacity:.75}.row b{font-family:ui-monospace,monospace;font-size:17px;word-break:break-all}
+.row.key{background:linear-gradient(90deg,#ffd76a33,#ffffff22)}.row.key b{font-size:20px;letter-spacing:2px;color:#ffe9a6}
+.acts{display:grid;gap:8px;margin-top:14px}.acts button{width:100%}.wa{background:#25d366;box-shadow:0 6px 0 #148a45}
+@keyframes pop{from{transform:rotateX(70deg) rotateY(-50deg) scale(.4);opacity:0}}@keyframes hover{0%,100%{transform:rotateY(-6deg) rotateX(3deg)}50%{transform:rotateY(6deg) rotateX(-3deg) translateY(-6px)}}@keyframes shine{to{transform:translateX(120%)}}
+#fl{display:flex;gap:6px;overflow-x:auto;margin:6px 0}#fl button{flex:none;padding:8px 12px;font-size:13px;background:#ffffff1f;color:#fff;box-shadow:none}#fl button.on{background:#8ea2ff;color:#071055}
+.q{background:#ffffff1f;color:#fff}.q::placeholder{color:#fffa}details.card summary{font-weight:800;font-size:16px;cursor:pointer;list-style:none}details.card summary::-webkit-details-marker{display:none}
+.shopc{padding:0;overflow:hidden}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;cursor:pointer}.top b{font-size:16px}.top small{display:block;opacity:.75;margin-top:2px}
+.pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;white-space:nowrap}.p-on{background:#2ee08f33;color:#7dffc2}.p-off{background:#ff7b7b33;color:#ffb0b0}.p-end{background:#ffd76a33;color:#ffe08a}
+.acts2{display:none;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 16px}.shopc.open .acts2{display:grid}.acts2 button{margin:0;padding:11px;font-size:14px}.empty{text-align:center;opacity:.7;padding:20px}
+</style></head><body>
+<div class="orb" style="width:180px;height:180px;top:8%;left:-60px"></div><div class="orb" style="width:240px;height:240px;bottom:2%;right:-90px;animation-delay:-4s"></div>
+<main><h1>👑 Owner Panel</h1><p id="m"></p>
+<section class="card" id="gate"><input id="o" type="password" placeholder="Owner password" autocomplete="current-password"><label><input type="checkbox" id="see" style="width:auto"> Show password</label><button class="wide" id="go">🔓 Unlock</button></section>
+<div id="panel" class="hide">
+<div class="stats"><div class="card"><b id="all">0</b>Shops</div><div class="card"><b id="on">0</b>Active</div><div class="card"><b id="off">0</b>Blocked</div></div>
+<details class="card" id="newbox"><summary>➕ New shop</summary><input id="u" placeholder="Shop user name" autocapitalize="off"><input id="p" placeholder="Password (10+ characters)"><input id="d" type="number" inputmode="numeric" placeholder="Plan days (0 = no end)" value="30"><button class="wide" id="add">Add shop + make key</button><button class="wide blue" id="reset">Change password</button></details>
+<input class="q" id="q" placeholder="🔍 Search shops"><div id="fl"></div>
+<div id="list"></div><button class="wide red" id="out">Lock panel</button></div></main>
+<dialog id="wc"><div class="pass" id="pass"><h2>🧾 ScanBill</h2><small>Your shop is ready. Welcome!</small>
+<div class="row"><span>LINK</span><b id="cl"></b></div><div class="row"><span>USER NAME</span><b id="cu"></b></div><div class="row" id="cpr"><span>PASSWORD</span><b id="cp"></b></div><div class="row key"><span>🔑 ACCESS KEY</span><b id="ck"></b></div><div class="row"><span>VALID TILL</span><b id="ce"></b></div><div class="row" style="text-align:center"><canvas id="cq" width="170" height="170" style="border-radius:12px"></canvas><span style="margin-top:6px">Upload this poster on the login page for instant login</span></div></div>
+<div class="acts"><button class="wa" id="img">📲 Send card (picture)</button><button class="blue" id="cpy">📋 Copy card picture</button><button class="blue" id="wa">💬 Send as WhatsApp text</button><button class="red" id="cx">Close</button></div></dialog>
+<script>
+const $ = (i) => document.getElementById(i);
+let owner = '';
+async function call(action, user, pass, days) {
+  $('m').textContent = '⏳ Please wait…';
+  document.querySelectorAll('button').forEach((b) => (b.disabled = true));
+  try {
+    const r = await fetch('/api/owner', { method: 'POST', body: JSON.stringify({ owner, action, user, pass, days }) });
+    const j = await r.json();
+    if (!r.ok) { $('m').textContent = '⚠️ ' + j.error; return false; }
+    $('m').textContent = action === 'list' ? '' : '✅ Done';
+    draw(j.shops);
+    if (j.backup) { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify(j.backup)], { type: 'application/json' })), download: 'backup-' + String(user).trim().toLowerCase() + '-' + new Date().toISOString().slice(0, 10) + '.json' }); a.click(); $('m').textContent = '✅ Backup downloaded'; }
+    if (j.key) showCard(String(user).trim().toLowerCase(), pass, j.key, j.shops.find((s) => s.username === String(user).trim().toLowerCase()));
+    return true;
+  } catch (e) { $('m').textContent = '⚠️ No connection. Try again'; return false; }
+  finally { document.querySelectorAll('button').forEach((b) => (b.disabled = false)); }
+}
+let shopsData = [], filter = 'all', openShop = '';
+const state = (s) => (!s.active ? 'off' : s.expires_at && new Date(s.expires_at) < new Date() ? 'end' : 'on');
+function draw(shops) {
+  shopsData = shops;
+  $('all').textContent = shops.length; $('on').textContent = shops.filter((s) => state(s) === 'on').length; $('off').textContent = shops.filter((s) => state(s) !== 'on').length;
+  const n = (f) => shops.filter((s) => f === 'all' || state(s) === f).length;
+  $('fl').replaceChildren(...[['all', 'All'], ['on', 'Active'], ['off', 'Blocked'], ['end', 'Plan ended']].map(([f, t]) => Object.assign(document.createElement('button'), { textContent: `${t} ${n(f)}`, className: f === filter ? 'on' : '', onclick: () => { filter = f; draw(shopsData); } })));
+  const q = $('q').value.trim().toLowerCase(), list = shops.filter((s) => (filter === 'all' || state(s) === filter) && s.username.includes(q));
+  $('list').replaceChildren(...(list.length ? list.map(row) : [Object.assign(document.createElement('div'), { className: 'empty', textContent: 'No shops here' })]));
+}
+function row(s) {
+  const st = state(s), end = s.expires_at ? new Date(s.expires_at).toLocaleDateString('en-IN') : 'no end date', el = document.createElement('section');
+  el.className = 'card shopc' + (openShop === s.username ? ' open' : '');
+  const top = document.createElement('div'), info = document.createElement('div'), name = document.createElement('b'), sub = document.createElement('small'), pill = document.createElement('span'), acts = document.createElement('div');
+  top.className = 'top'; name.textContent = '🏪 ' + s.username; sub.textContent = (s.has_key ? '🔑 ' : '❌ no key · ') + 'till ' + end;
+  pill.className = 'pill p-' + st; pill.textContent = st === 'on' ? '🟢 Active' : st === 'off' ? '🔴 Blocked' : '⌛ Ended';
+  top.onclick = () => { openShop = openShop === s.username ? '' : s.username; el.classList.toggle('open', openShop === s.username); document.querySelectorAll('.shopc.open').forEach((x) => x !== el && x.classList.remove('open')); };
+  acts.className = 'acts2';
+  const btn = (text, cls, fn) => { const b = Object.assign(document.createElement('button'), { textContent: text, className: cls, onclick: fn }); acts.append(b); };
+  btn('🔑 New key', 'blue', () => { const d = prompt('New key for ' + s.username + '. Plan days from today (0 = no end)', '30'); if (d !== null) call('newkey', s.username, '', d); });
+  btn('⬇ Backup', 'blue', () => call('export', s.username));
+  btn(s.active ? '⛔ Block' : '✅ Unblock', s.active ? 'red' : '', () => { if (confirm((s.active ? 'Block ' : 'Unblock ') + s.username + '?')) call(s.active ? 'block' : 'unblock', s.username); });
+  if (!s.active) btn('🗑 Delete forever', 'red', async () => {
+    if (prompt('This deletes ' + s.username + ' and all its data for good. A backup file downloads first.\nType the shop name to confirm:') !== s.username) return;
+    if (await call('export', s.username)) call('delete', s.username);
+  });
+  info.append(name, sub); top.append(info, pill); el.append(top, acts); return el;
+}
+$('q').oninput = () => draw(shopsData);
+$('see').onchange = () => ($('o').type = $('see').checked ? 'text' : 'password');
+$('go').onclick = async () => { owner = $('o').value; if (await call('list')) { $('gate').classList.add('hide'); $('panel').classList.remove('hide'); } };
+$('o').onkeydown = (e) => { if (e.key === 'Enter') $('go').click(); };
+for (const a of ['add', 'reset']) $(a).onclick = async () => {
+  if (a === 'reset' && !confirm('Change the password for ' + $('u').value + '?')) return;
+  if (await call(a, $('u').value, $('p').value, $('d').value)) $('u').value = $('p').value = '';
+};
+let card = {};
+const payload = () => { const j = JSON.stringify({ k: card.key, u: card.user, p: card.pass || '' }); return 'SB1:' + btoa(String.fromCharCode(...new TextEncoder().encode(j))); };
+function drawQR(x, text, px, py, size) {
+  const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(), pad = size * .07, cell = (size - pad * 2) / n;
+  x.fillStyle = '#fff'; x.beginPath(); x.roundRect(px, py, size, size, size * .06); x.fill(); x.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect(px + pad + c * cell, py + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+}
+function showCard(user, pass, key, shop) {
+  const end = shop?.expires_at ? new Date(shop.expires_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'No end date';
+  card = { link: location.origin, user, pass, key, end }; $('cpy').textContent = '📋 Copy card picture'; pic();
+  $('cl').textContent = card.link.replace('https://', ''); $('cu').textContent = user; $('ck').textContent = key; $('ce').textContent = end;
+  $('cp').textContent = pass || ''; $('cpr').style.display = pass ? '' : 'none';
+  drawQR($('cq').getContext('2d'), payload(), 0, 0, 170);
+  $('wc').showModal();
+}
+const lines = () => ['🧾 ScanBill: your shop is ready!', '', 'Link: ' + card.link, 'User name: ' + card.user, card.pass && 'Password: ' + card.pass, 'Access key: ' + card.key, 'Valid till: ' + card.end, '', 'Open the link, enter the key, user name and password to login.'].filter((x) => x !== '' || true).filter((x) => x !== false && x !== '').join('\n');
+$('wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(lines()), '_blank');
+$('cx').onclick = () => { $('wc').close(); $('cpy').textContent = '📋 Copy card picture'; };
+const makePic = () => new Promise((done) => {
+  const S = 2, c = document.createElement('canvas'), x = c.getContext('2d'); const rows = [['LINK', card.link.replace('https://', '')], ['USER NAME', card.user], card.pass && ['PASSWORD', card.pass], ['ACCESS KEY', card.key], ['VALID TILL', card.end]].filter(Boolean), H = 204 + rows.length * 124 + 440; c.width = 900 * S; c.height = H * S; x.scale(S, S);
+  const g = x.createLinearGradient(0, 0, 900, 960); g.addColorStop(0, '#2f4bff'); g.addColorStop(.55, '#5b2bd6'); g.addColorStop(1, '#1b2a86');
+  x.fillStyle = g; x.beginPath(); x.roundRect(0, 0, 900, H, 56); x.fill();
+  const sh = x.createLinearGradient(0, 0, 0, 330); sh.addColorStop(0, '#ffffff30'); sh.addColorStop(1, '#ffffff00'); x.fillStyle = sh; x.beginPath(); x.roundRect(0, 0, 900, 330, [56, 56, 0, 0]); x.fill();
+  x.fillStyle = '#fff'; x.shadowColor = '#0008'; x.shadowBlur = 14; x.shadowOffsetY = 6; x.font = 'bold 66px sans-serif'; x.fillText('🧾 ScanBill', 56, 112); x.shadowColor = 'transparent';
+  x.font = '30px sans-serif'; x.globalAlpha = .85; x.fillText('Your shop is ready. Welcome!', 56, 162); x.globalAlpha = 1;
+  rows.forEach(([l, v], i) => {
+    const y = 204 + i * 124, key = l === 'ACCESS KEY';
+    x.fillStyle = key ? '#ffe9a63a' : '#0004'; x.beginPath(); x.roundRect(40, y, 820, 106, 26); x.fill();
+    x.fillStyle = '#ffffffb8'; x.font = '22px sans-serif'; x.fillText((key ? '🔑 ' : '') + l, 66, y + 38);
+    x.fillStyle = key ? '#ffe9a6' : '#fff'; x.font = 'bold ' + (key ? 44 : 38) + 'px monospace'; x.fillText(v, 66, y + 86, 770);
+  });
+  x.fillStyle = '#ffffffc0'; x.font = '24px sans-serif'; const qy = 204 + rows.length * 124 + 30; drawQR(x, payload(), 56, qy, 340);
+  x.fillStyle = '#fff'; x.font = 'bold 40px sans-serif'; x.fillText('Instant login', 430, qy + 90); x.font = '28px sans-serif'; x.globalAlpha = .85;
+  ['1. Open the link', '2. Tap "Upload poster"', '3. Choose this picture'].forEach((t, i) => x.fillText(t, 430, qy + 150 + i * 48)); x.globalAlpha = 1;
+  c.toBlob((b) => done(new File([b], 'scanbill-' + card.user + '.png', { type: 'image/png' })));
+});
+const pic = () => (card.pic ||= makePic());
+$('img').onclick = async () => {
+  const f = await pic();
+  if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], text: lines() }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  Object.assign(document.createElement('a'), { href: URL.createObjectURL(f), download: f.name }).click();
+};
+$('cpy').onclick = async () => {
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': pic() })]); $('cpy').textContent = '✅ Picture copied. Paste it in chat'; }
+  catch (e) { navigator.clipboard?.writeText(lines()).then(() => ($('cpy').textContent = '✅ Copied as text')); }
+};
+$('out').onclick = () => location.reload();
+</script></body></html>
